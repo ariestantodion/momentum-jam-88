@@ -1,0 +1,9 @@
+res://scripts/autoload/GameManager.gd
+res://scenes/main.tscn
+res://scenes/Main.gd
+res://ui/StartScreen.tscn
+res://ui/StartScreen.gd
+res://scenes/UI/StartScreen.tscn
+res://scenes/UI/GameOverScreen.tscn
+res://scripts/UI/game_over_screen.gd
+res://scripts/Main.gd

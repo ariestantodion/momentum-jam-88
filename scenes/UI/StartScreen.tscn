@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://boxq661iav0s1"]
+
+[ext_resource type="Script" uid="uid://x1x2mob5oauw" path="res://scripts/UI/StartScreen.gd" id="1_768s1"]
+
+[node name="StartScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_768s1")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 40.0
+offset_right = 931.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 80
+text = "REVENGE OF SISYPHUS"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 872.0
+offset_top = 504.0
+offset_right = 1056.0
+offset_bottom = 584.0
+theme_override_font_sizes/font_size = 30
+text = "START"
