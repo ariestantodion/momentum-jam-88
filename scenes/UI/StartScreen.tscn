@@ -13,18 +13,18 @@ script = ExtResource("1_768s1")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 40.0
-offset_right = 931.0
-offset_bottom = 150.0
+offset_left = 67.0
+offset_top = 57.0
+offset_right = 942.0
+offset_bottom = 167.0
 theme_override_font_sizes/font_size = 80
 text = "REVENGE OF SISYPHUS"
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
-offset_left = 872.0
-offset_top = 504.0
-offset_right = 1056.0
-offset_bottom = 584.0
+offset_left = 1005.0
+offset_top = 562.0
+offset_right = 1189.0
+offset_bottom = 642.0
 theme_override_font_sizes/font_size = 30
 text = "START"

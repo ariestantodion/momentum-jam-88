@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://711vl0xqxnmk"]
 
-[ext_resource type="Script" uid="uid://dpm2n8ik8552d" path="res://scripts/UI/game_over_screen.gd" id="1_beijk"]
+[ext_resource type="Script" uid="uid://dpm2n8ik8552d" path="res://scripts/UI/GameOverScreen.gd" id="1_beijk"]
 
 [node name="GameOverScreen" type="Control"]
 layout_mode = 3
@@ -13,23 +13,27 @@ script = ExtResource("1_beijk")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 220.0
-offset_top = 100.0
-offset_right = 985.0
-offset_bottom = 287.0
+offset_left = 264.0
+offset_top = 127.0
+offset_right = 1029.0
+offset_bottom = 314.0
 theme_override_font_sizes/font_size = 130
 text = "GAME OVER"
 
 [node name="DistanceLabel" type="Label" parent="."]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 446.0
+offset_top = 317.0
+offset_right = 855.0
+offset_bottom = 372.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
-offset_left = 463.0
-offset_top = 468.0
-offset_right = 709.0
-offset_bottom = 570.0
+offset_left = 529.0
+offset_top = 434.0
+offset_right = 775.0
+offset_bottom = 536.0
 theme_override_font_sizes/font_size = 30
 text = "TRY AGAIN?"
