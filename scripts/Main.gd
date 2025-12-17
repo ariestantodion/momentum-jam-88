@@ -4,9 +4,9 @@ extends Node
 @onready var scene_root: Node = $SceneRoot
 var current_scene: Node = null
 
-const START_SCENE := preload("res://scenes/UI/StartScreen.tscn")
-const GAMEPLAY_SCENE := preload("res://scenes/gameplay/Gameplay.tscn")
-const GAMEOVER_SCENE := preload("res://scenes/UI/GameOverScreen.tscn")
+const START_SCENE_PATH := "res://scenes/UI/StartScreen.tscn"
+const GAMEPLAY_SCENE_PATH := "res://scenes/gameplay/Gameplay.tscn"
+const GAMEOVER_SCENE_PATH := "res://scenes/UI/GameOverScreen.tscn"
 
 func _ready() -> void:
 	GameManager.request_scene.connect(_on_request_scene)
@@ -15,17 +15,25 @@ func _ready() -> void:
 	_on_request_scene("start")
 
 func _on_request_scene(scene_id: String) -> void:
-	var packed: PackedScene
+	var packed: PackedScene = null
+
 	match scene_id:
 		"start":
-			packed = START_SCENE
+			packed = load(START_SCENE_PATH)
 		"gameplay":
-			packed = GAMEPLAY_SCENE
+			if not ResourceLoader.exists(GAMEPLAY_SCENE_PATH):
+				push_warning("Gameplay scene not found yet (expected if Matt hasn't pushed).")
+				return
+			packed = load(GAMEPLAY_SCENE_PATH)
 		"gameover":
-			packed = GAMEOVER_SCENE
+			packed = load(GAMEOVER_SCENE_PATH)
 		_:
 			push_warning("Unknown scene_id: %s" % scene_id)
 			return
+
+	if not packed:
+		push_warning("Failed to load scene for id: %s" % scene_id)
+		return
 
 	if current_scene:
 		current_scene.queue_free()
