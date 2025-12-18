@@ -1,4 +1,4 @@
-#GameManager.gd
+# GameManager.gd
 extends Node
 
 # ====================
@@ -7,13 +7,15 @@ extends Node
 signal state_changed(new_state: int)
 signal request_scene(scene_id: String)
 
-signal momentum_changed(value: float)      # NEW (Day 4)
-signal lives_changed(value: int)            # NEW (Day 4)
-signal distance_changed(value: float)       # NEW (Day 4)
-signal restart_requested                    # NEW (Day 4)
+signal momentum_changed(value: float)
+signal lives_changed(value: int)
+signal distance_changed(value: float)
+signal restart_requested
 
+# ====================
+# Game State
+# ====================
 enum GameState { START, PLAYING, GAME_OVER }
-
 var state: int = GameState.START
 
 # ====================
@@ -26,12 +28,16 @@ var elapsed_play_time: float = 0.0
 var is_invulnerable: bool = false
 
 # ====================
+# Debug
+# ====================
+@export var debug_enabled: bool = true
+
+# ====================
 # Momentum Tuning
 # ====================
 @export var momentum_max: float = 100.0
 @export var momentum_min: float = 0.0
-@export var momentum_drain_rate: float = 5.0
-
+@export var momentum_drain_rate: float = 4.0
 @export var momentum_loss_on_hit: float = 25.0
 @export var momentum_gain_near_miss: float = 5.0
 
@@ -42,11 +48,12 @@ var is_invulnerable: bool = false
 @export var handling_max: float = 1.2
 
 # ====================
-# World Speed
+# World Speed & Difficulty
 # ====================
 @export var base_scroll_speed: float = 300.0
 @export var min_scroll_speed: float = 100.0
 @export var max_scroll_speed: float = 600.0
+@export var speed_curve_power: float = 1.25
 
 # ====================
 # Difficulty Scaling
@@ -57,7 +64,7 @@ var difficulty_scroll_bonus: float = 0.0
 # ====================
 # Scoring
 # ====================
-@export var distance_multiplier: float = 1.0
+@export var distance_multiplier: float = 0.03
 
 # ====================
 # Hit Invulnerability
@@ -67,7 +74,6 @@ var difficulty_scroll_bonus: float = 0.0
 # ====================
 # Engine Hooks
 # ====================
-
 func _ready() -> void:
 	_set_state(GameState.START)
 	request_scene.emit("start")
@@ -82,10 +88,12 @@ func _process(delta: float) -> void:
 	_update_distance(delta)
 
 # ====================
-# Debug Inputs (TEMP)
+# Debug Inputs (GATED)
 # ====================
-
 func _unhandled_input(event: InputEvent) -> void:
+	if not debug_enabled:
+		return
+
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_G:
@@ -96,16 +104,21 @@ func _unhandled_input(event: InputEvent) -> void:
 				on_near_miss()
 
 # ====================
-# Momentum Logic
+# Momentum Logic (Single Source of Truth)
 # ====================
-
 func _apply_momentum_drain(delta: float) -> void:
-	momentum = clamp(momentum - momentum_drain_rate * delta, momentum_min, momentum_max)
-	momentum_changed.emit(momentum)   # NEW (Day 4)
+	add_momentum(-momentum_drain_rate * delta)
 
 func on_near_miss() -> void:
-	momentum = clamp(momentum + momentum_gain_near_miss, momentum_min, momentum_max)
-	momentum_changed.emit(momentum)   # NEW (Day 4)
+	if state != GameState.PLAYING:
+		return
+	add_momentum(momentum_gain_near_miss)
+
+func add_momentum(amount: float) -> void:
+	var old: float = momentum
+	momentum = clamp(momentum + amount, momentum_min, momentum_max)
+	if momentum != old:
+		momentum_changed.emit(momentum)
 
 func get_momentum_ratio() -> float:
 	if momentum_max <= 0.0:
@@ -113,21 +126,20 @@ func get_momentum_ratio() -> float:
 	return clamp(momentum / momentum_max, 0.0, 1.0)
 
 # ====================
-# Handling & Speed
+# Handling & World Speed
 # ====================
-
 func get_handling_multiplier() -> float:
 	return lerp(handling_min, handling_max, get_momentum_ratio())
 
 func get_world_scroll_speed() -> float:
+	var t := pow(get_momentum_ratio(), speed_curve_power)
 	var target_speed: float = base_scroll_speed + difficulty_scroll_bonus
-	var speed: float = lerp(min_scroll_speed, target_speed, get_momentum_ratio())
+	var speed: float = lerp(min_scroll_speed, target_speed, t)
 	return clamp(speed, min_scroll_speed, max_scroll_speed)
 
 # ====================
-# Difficulty & Score
+# Difficulty & Distance
 # ====================
-
 func _update_difficulty(delta: float) -> void:
 	difficulty_scroll_bonus = min(
 		difficulty_scroll_bonus + difficulty_ramp_rate * delta,
@@ -136,19 +148,19 @@ func _update_difficulty(delta: float) -> void:
 
 func _update_distance(delta: float) -> void:
 	distance += get_world_scroll_speed() * delta * distance_multiplier
-	distance_changed.emit(distance)   # NEW (Day 4)
+	distance_changed.emit(distance)
 
 # ====================
 # Damage & Death
 # ====================
-
 func on_player_hit() -> void:
-	if is_invulnerable or state != GameState.PLAYING:
+	if state != GameState.PLAYING:
+		return
+	if is_invulnerable:
 		return
 
 	is_invulnerable = true
-	momentum = clamp(momentum - momentum_loss_on_hit, momentum_min, momentum_max)
-	momentum_changed.emit(momentum)
+	add_momentum(-momentum_loss_on_hit)
 	lose_life()
 	_start_invulnerability_timer()
 
@@ -158,7 +170,7 @@ func _start_invulnerability_timer() -> void:
 
 func lose_life() -> void:
 	lives = max(lives - 1, 0)
-	lives_changed.emit(lives)          # NEW (Day 4)
+	lives_changed.emit(lives)
 
 	if lives <= 0:
 		end_game()
@@ -166,7 +178,6 @@ func lose_life() -> void:
 # ====================
 # State Transitions
 # ====================
-
 func start_game() -> void:
 	if state == GameState.PLAYING:
 		return
@@ -196,11 +207,12 @@ func restart_game() -> void:
 	if state == GameState.PLAYING:
 		return
 
-	restart_requested.emit()   # NEW (Day 4)
+	restart_requested.emit()
 	start_game()
 
 func _set_state(new_state: int) -> void:
 	if state == new_state:
 		return
+
 	state = new_state
 	state_changed.emit(state)

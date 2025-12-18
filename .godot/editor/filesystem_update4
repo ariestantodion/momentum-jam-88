@@ -1,10 +1,9 @@
-res://scenes/UI/GameplayUI.tscn
-res://scenes/UI/GameplayUI.gd
 res://scenes/UI/GameOverScreen.tscn
-res://scripts/UI/game_over_screen.gd
-res://scripts/UI/StartScreen.gd
-res://scenes/UI/StartScreen.tscn
-res://scenes/main.tscn
-res://scripts/Main.gd
-res://scripts/UI/GameOverScreen.gd
 res://scripts/autoload/GameManager.gd
+res://scenes/main.tscn
+res://scenes/UI/StartScreen.tscn
+res://scenes/UI/GameplayUI.tscn
+res://scenes/DINO_prototypes/DummyObstacle.tscn
+res://scripts/DINO_prototypes/DummyObstacle.gd
+res://scenes/DINO_prototypes/DummySpawner.tscn
+res://scripts/DINO_prototypes/DummySpawner.gd
