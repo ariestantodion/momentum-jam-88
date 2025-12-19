@@ -50,9 +50,9 @@ var is_invulnerable: bool = false
 # ====================
 # World Speed & Difficulty
 # ====================
-@export var base_scroll_speed: float = 300.0
-@export var min_scroll_speed: float = 100.0
-@export var max_scroll_speed: float = 600.0
+@export var base_scroll_speed: float = 50.0
+@export var min_scroll_speed: float = 50.0
+@export var max_scroll_speed: float = 1000.0
 @export var speed_curve_power: float = 1.25
 
 # ====================

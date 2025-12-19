@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdb7p0l6g2ulv"]
+
+[ext_resource type="Texture2D" uid="uid://gx5p74id3psy" path="res://assets/art/tree.png" id="1_jde5u"]
+[ext_resource type="Script" uid="uid://2ga7o78nvkkb" path="res://scripts/obstacle.gd" id="1_qf6v3"]
+
+[node name="Obstacle" type="CharacterBody2D"]
+script = ExtResource("1_qf6v3")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(647, 417, 647, 399, 650, 390, 656, 391, 662, 390, 665, 385, 674, 386, 682, 387, 698, 382, 713, 372, 725, 355, 728, 343, 726, 325, 724, 320, 703, 306, 692, 299, 666, 285, 619, 284, 607, 289, 602, 294, 589, 299, 580, 303, 574, 303, 564, 311, 555, 323, 550, 330, 549, 339, 552, 347, 555, 354, 564, 364, 577, 379, 589, 381, 603, 386, 615, 391, 622, 395, 630, 404, 629, 430, 625, 442, 616, 449, 623, 450, 632, 448, 639, 452, 642, 451, 648, 452, 653, 447, 666, 450, 660, 443, 655, 441, 649, 433)
+
+[node name="Tree" type="Sprite2D" parent="Area2D"]
+position = Vector2(634, 374)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("1_jde5u")
+
+[connection signal="body_entered" from="Area2D" to="." method="obstacle_hit"]

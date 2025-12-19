@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqr6proof2wra"]
+
+[ext_resource type="Script" uid="uid://cibc28acjak12" path="res://scripts/player.gd" id="1_v6fml"]
+[ext_resource type="Texture2D" uid="uid://cfga468v2gh57" path="res://assets/art/player_forward.png" id="2_mdl7e"]
+[ext_resource type="Texture2D" uid="uid://bix3l0n84fxex" path="res://assets/art/player_left.png" id="3_qu4a1"]
+[ext_resource type="Texture2D" uid="uid://dm42tola2e0gd" path="res://assets/art/player_right.png" id="4_70d11"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cw2d6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mdl7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qu4a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_70d11")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_v6fml")
+speed = 500
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(631, 350)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_cw2d6")
+frame_progress = 0.342749
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(617, 289, 629, 289, 635, 293, 642, 292, 651, 294, 663, 299, 671, 310, 674, 325, 676, 331, 675, 341, 672, 346, 670, 361, 659, 372, 648, 377, 642, 384, 637, 386, 632, 403, 618, 401, 620, 386, 607, 383, 601, 380, 594, 373, 590, 363, 585, 359, 582, 349, 584, 343, 583, 339, 584, 330, 584, 325, 587, 315, 594, 309, 597, 304, 601, 301, 604, 298, 613, 295)

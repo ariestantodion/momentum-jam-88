@@ -1,6 +1,13 @@
-ColorRect
-CollisionShape2D
 Area2D
+CollisionShape2D
+StaticBody2D
+Sprite2D
+CanvasLayer
+CollisionPolygon2D
+AnimatedSprite2D
+CharacterBody2D
+Parallax2D
+ColorRect
 Label
 ProgressBar
 Button

@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://0ahmvp5on2ay"]
+
+[ext_resource type="Texture2D" uid="uid://bnxkixxqygy31" path="res://assets/art/ground.png" id="1_mmd5o"]
+[ext_resource type="Script" uid="uid://3rwuwh2a807a" path="res://scripts/hill.gd" id="1_wu28h"]
+[ext_resource type="PackedScene" uid="uid://bqr6proof2wra" path="res://scenes/Player.tscn" id="2_durle"]
+[ext_resource type="Texture2D" uid="uid://c1h438avi03vm" path="res://assets/art/heart.png" id="5_1kr3l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kr3l"]
+size = Vector2(15, 730)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8r5dw"]
+size = Vector2(13, 768.5)
+
+[node name="Hill" type="Node2D"]
+script = ExtResource("1_wu28h")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Heart1" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(55, 670)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("5_1kr3l")
+
+[node name="Heart2" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(130, 670)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("5_1kr3l")
+
+[node name="Heart3" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(205, 670)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("5_1kr3l")
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(0, 720)
+autoscroll = Vector2(0, 100)
+repeat_times = 2
+ignore_camera_scroll = true
+
+[node name="Ground" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(640, 360)
+scale = Vector2(0.536013, 0.431655)
+texture = ExtResource("1_mmd5o")
+
+[node name="Player" parent="." instance=ExtResource("2_durle")]
+position = Vector2(-6, 214)
+
+[node name="Side_Walls" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Side_Walls"]
+position = Vector2(-7.5, 351)
+shape = SubResource("RectangleShape2D_1kr3l")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Side_Walls"]
+position = Vector2(1286.5, 349.25)
+shape = SubResource("RectangleShape2D_8r5dw")
