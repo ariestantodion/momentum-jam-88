@@ -14,6 +14,20 @@ size = Vector2(13, 768.5)
 [node name="Hill" type="Node2D"]
 script = ExtResource("1_wu28h")
 
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(0, 720)
+autoscroll = Vector2(0, 100)
+repeat_times = 2
+ignore_camera_scroll = true
+
+[node name="Ground" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(640, 360)
+scale = Vector2(0.536013, 0.431655)
+texture = ExtResource("1_mmd5o")
+
+[node name="Player" parent="." instance=ExtResource("2_durle")]
+position = Vector2(-6, 214)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Heart1" type="Sprite2D" parent="CanvasLayer"]
@@ -31,21 +45,9 @@ position = Vector2(205, 670)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("5_1kr3l")
 
-[node name="Parallax2D" type="Parallax2D" parent="."]
-repeat_size = Vector2(0, 720)
-autoscroll = Vector2(0, 100)
-repeat_times = 2
-ignore_camera_scroll = true
-
-[node name="Ground" type="Sprite2D" parent="Parallax2D"]
-position = Vector2(640, 360)
-scale = Vector2(0.536013, 0.431655)
-texture = ExtResource("1_mmd5o")
-
-[node name="Player" parent="." instance=ExtResource("2_durle")]
-position = Vector2(-6, 214)
-
 [node name="Side_Walls" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Side_Walls"]
 position = Vector2(-7.5, 351)

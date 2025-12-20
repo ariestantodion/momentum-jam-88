@@ -1,7 +1,7 @@
+res://scripts/autoload/GameManager.gd
+res://scripts/player.gd
+res://scripts/obstacle.gd
 res://scenes/Player.tscn
 res://scenes/Hill.tscn
 res://scenes/Obstacle.tscn
-res://scripts/player.gd
-res://scripts/obstacle.gd
 res://scripts/hill.gd
-res://scripts/autoload/GameManager.gd

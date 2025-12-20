@@ -9,7 +9,7 @@ var trees_spawned = false
 const obstacle = preload("res://scenes/Obstacle.tscn")
 
 func scroll_accelerate():
-	if GameManager.base_scroll_speed < GameManager.max_scroll_speed:
+	if GameManager.base_scroll_speed < GameManager.max_scroll_speed and GameManager.lives > 0:
 		GameManager.base_scroll_speed += 1
 		ground_layer.autoscroll.y = GameManager.base_scroll_speed
 		await get_tree().create_timer(1.5).timeout
@@ -64,5 +64,6 @@ func _physics_process(delta):
 		heart3.hide()
 		heart2.hide()
 		heart1.hide()
+		ground_layer.autoscroll.y = 0
 
 	

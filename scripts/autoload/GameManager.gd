@@ -26,6 +26,7 @@ var lives: int = 3
 var distance: float = 0.0
 var elapsed_play_time: float = 0.0
 var is_invulnerable: bool = false
+var damage_effect = false
 
 # ====================
 # Debug
